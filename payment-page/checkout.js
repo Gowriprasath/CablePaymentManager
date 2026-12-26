@@ -22,6 +22,13 @@ else {
    el("instructions").textContent="Preview only. Payments are disabled.";
   }else{
   el("pay").href=bill.href;
+  el("gpay").href=bill.href.replace("upi://","intent://")+"#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end";
+  el("gpay").hidden=false;
+  let attempted=false;
+  const check=()=>{if(attempted)el("returned").hidden=false;};
+  el("gpay").onclick=el("pay").onclick=()=>{attempted=true;check();};
+  window.addEventListener("pageshow",check);
+  document.addEventListener("visibilitychange",check);
   el("copy").onclick=async()=>{
    try{await navigator.clipboard.writeText(config.upi);el("copy").textContent="UPI ID copied";}
    catch{el("copy").textContent="Select the UPI ID above to copy";}
@@ -29,6 +36,10 @@ else {
   }
   el("error").hidden=true;
   el("checkout").hidden=false;
+ } else if(!location.search && !demo){
+  el("entry").hidden=false;
+  el("month").value=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kolkata"}).slice(0,7);
+  el("error").hidden=true;
  } else if(config?.upi) el("error").textContent="This link is incomplete. Ask your cable operator for a new payment link.";
 }
 

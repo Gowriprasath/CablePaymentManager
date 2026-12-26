@@ -11,14 +11,21 @@ header{background:#083f3c;color:white;padding:30px;background-image:repeating-ra
 small{font-weight:700;letter-spacing:.14em;color:#a5efd0}h1{font-size:24px;margin:25px 0 0}strong{font-size:46px;letter-spacing:-2px;display:block}
 section{padding:26px}b,code{display:block;font-size:18px;overflow-wrap:anywhere}code{font-size:16px;color:#37635d}
 a,button{font:inherit;font-weight:650;display:block;text-decoration:none;text-align:center;border:0;border-radius:13px;width:100%;padding:15px;cursor:pointer;background:#006953;color:white;margin-top:20px}button{background:#e7f4ee;color:#00624e;margin-top:10px}p{font-size:14px;color:#45645f;margin-bottom:0}[hidden]{display:none}
-</style>
+input{display:block;width:100%;padding:12px;font:inherit;border:1px solid #aacac4;border-radius:10px}label{display:block;margin-top:14px}#pay{background:#e7f4ee;color:#00624e}#returned{padding:14px;background:#fff3cc;border-radius:10px}</style>
 <main>
 <header><small>▣ &nbsp; CABLE DESK</small><h1>Cable subscription</h1><div id="period"></div><strong id="fee"></strong></header>
 <section>
+<form hidden id="entry">
+<b>SRI MURUGAN VISION</b>
+<label>Bill amount (INR)<input name="a" type="number" step="0.01" min="0.01" max="999999.99" required></label>
+<label>Billing month<input id="month" name="m" type="month" required></label>
+<button>Continue to Google Pay or UPI</button></form>
 <div id="error" role="status">Payments are not enabled yet. Please contact your cable operator.</div>
 <div id="checkout" hidden>
 Pay to
 <b id="merchant"></b><code id="address"></code>
+<p id="returned" hidden role="status">Payment unverified. Check your UPI transaction history before retrying. Your operator will confirm receipt manually.</p>
+<a id="gpay" hidden>Open Google Pay on Android</a>
 <a id="pay">Pay with UPI ↗</a>
 <button id="copy">Copy UPI ID</button>
 <div id="instructions"><p>Check the recipient and fee in your UPI app before paying. If the app doesn’t open, copy the UPI ID and enter the amount manually.</p>
