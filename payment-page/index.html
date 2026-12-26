@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cable Desk · Pay with UPI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f2;color:#103a38;font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:20px}
+main{width:min(100%,430px);background:white;border:1px solid #dbe6df;border-radius:26px;box-shadow:0 22px 65px #073d3110;overflow:hidden}
+header{background:#083f3c;color:white;padding:30px;background-image:repeating-radial-gradient(circle at 105% -8%,transparent 0 16px,#b4fdd611 17px 18px)}
+small{font-weight:700;letter-spacing:.14em;color:#a5efd0}h1{font-size:24px;margin:25px 0 0}strong{font-size:46px;letter-spacing:-2px;display:block}
+section{padding:26px}b,code{display:block;font-size:18px;overflow-wrap:anywhere}code{font-size:16px;color:#37635d}
+a,button{font:inherit;font-weight:650;display:block;text-decoration:none;text-align:center;border:0;border-radius:13px;width:100%;padding:15px;cursor:pointer;background:#006953;color:white;margin-top:20px}button{background:#e7f4ee;color:#00624e;margin-top:10px}p{font-size:14px;color:#45645f;margin-bottom:0}[hidden]{display:none}
+</style>
+<main>
+<header><small>▣ &nbsp; CABLE DESK</small><h1>Cable subscription</h1><div id="period"></div><strong id="fee"></strong></header>
+<section>
+<div id="error" role="status">Payments are not enabled yet. Please contact your cable operator.</div>
+<div id="checkout" hidden>
+Pay to
+<b id="merchant"></b><code id="address"></code>
+<a id="pay">Pay with UPI ↗</a>
+<button id="copy">Copy UPI ID</button>
+<div id="instructions"><p>Check the recipient and fee in your UPI app before paying. If the app doesn’t open, copy the UPI ID and enter the amount manually.</p>
+<p>Your operator confirms payments manually. Check your transaction history before retrying.</p></div>
+</div>
+</section>
+</main>
+<script src="merchant.js"></script>
+<script src="checkout.js"></script>
+</html>
